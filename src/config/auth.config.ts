@@ -17,6 +17,6 @@ const auth: AuthConfig = {
   accessTokenExpiration: ACCESS_TOKEN_EXPIRATION ?? "15m",
   refreshTokenSecret: REFRESH_TOKEN_SECRET ?? "default-refresh-secret-change-me",
   refreshTokenExpiration: REFRESH_TOKEN_EXPIRATION ?? "7d",
-} as const;
+};
 
 export default auth;

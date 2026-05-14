@@ -46,6 +46,11 @@ export const getCartByCustomerId = async (req: Request, res: Response) => {
 export const createCart = async (req: Request, res: Response) => {
   try {
     const { customerId } = req.body;
+    const existing = await cartService.getCartByCustomerId(customerId);
+    if (existing) {
+      res.status(200).json(existing);
+      return;
+    }
     const newCart = await cartService.createCart({ customerId });
 
     res.status(201).json(newCart);

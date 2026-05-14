@@ -13,8 +13,12 @@ export default class CustomerService {
     return await Customer.findOne({ where: { userId } });
   }
 
-  async createCustomer(data: { userId: number; name: string; lastName: string; phone: string; dateBirth: Date }): Promise<Customer> {
-    return await Customer.create(data);
+  async createCustomer(data: { userId: number; name: string; lastName: string; phone?: string; dateBirth?: Date }): Promise<Customer> {
+    const { phone, dateBirth, ...required } = data;
+    const createData: Record<string, unknown> = { ...required };
+    if (phone !== undefined) createData.phone = phone;
+    if (dateBirth !== undefined) createData.dateBirth = dateBirth;
+    return await Customer.create(createData as any);
   }
 
   async updateCustomer(id: number, data: { userId?: number; name?: string; lastName?: string; phone?: string; dateBirth?: Date }): Promise<Customer | null> {

@@ -39,3 +39,6 @@ coverage/
 client/node_modules/
 client/dist/
 client/build/
+
+# docs
+docs/

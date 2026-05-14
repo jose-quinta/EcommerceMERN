@@ -9,9 +9,6 @@ export const getCategories = async (req: Request, res: Response) => {
     try {
         const categories = await categoryService.getCategories();
 
-        if (!categories)
-            throw new AppError("No categories found", 404);
-
         res.status(200).json(categories);
     } catch (error) {
         throw new AppError("Error retrieving categories", 500);
@@ -22,7 +19,7 @@ export const getCategoryById = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
 
-        validateId("Category", Number(id), Number(req.body.id));
+        validateId("Category", Number(id));
 
         const category = await categoryService.getCategoryById(Number(id));
 
@@ -57,7 +54,7 @@ export const updateCategory = async (req: Request, res: Response) => {
         const { id } = req.params;
         const { name, description } = req.body;
 
-        validateId("Category", Number(id), Number(req.body.id));
+        validateId("Category", Number(id));
 
         const updatedCategory = await categoryService.updateCategory(Number(id), { name, description });
 
@@ -81,7 +78,7 @@ export const deleteCategory = async (req: Request, res: Response) => {
         if (!deleted)
             throw new AppError(`Category with ID ${id} not found`, 404);
 
-        res.status(204).json({ message: "Category deleted successfully" });
+        res.status(204).send();
     } catch (error) {
         throw new AppError("Error deleting category", 500);
     }

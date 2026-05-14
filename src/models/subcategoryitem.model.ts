@@ -1,4 +1,4 @@
-import { col, Optional } from "sequelize";
+import { Optional } from "sequelize";
 import {
   Model,
   Table,

@@ -9,9 +9,6 @@ export const getSubcategoryItems = async (req: Request, res: Response) => {
   try {
     const subCategoryItems = await subCategoryItemService.getSubCategoryItems();
 
-    if (!subCategoryItems)
-      throw new AppError("No subcategory items found", 404);
-
     res.json(subCategoryItems);
   } catch (error) {
     throw new AppError("Failed to get subcategory items", 500);
@@ -22,7 +19,7 @@ export const getSubcategoryItemById = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
-    validateId("Subcategory item", Number(id), Number(req.body.id));
+    validateId("Subcategory item", Number(id));
 
     const subCategoryItem = await subCategoryItemService.getSubCategoryItemById(Number(id));
 
@@ -54,7 +51,7 @@ export const updateSubcategoryItem = async (req: Request, res: Response) => {
     const { id } = req.params;
     const { name, description, price, stock, imageUrl, sku, status, subCategoryId } = req.body;
 
-    validateId("Subcategory item", Number(id), Number(req.body.id));
+    validateId("Subcategory item", Number(id));
 
     const updatedSubCategoryItem = await subCategoryItemService.updateSubCategoryItem(
       Number(id), { name, description, price, stock, imageUrl, sku, status, subCategoryId }
@@ -80,7 +77,7 @@ export const deleteSubcategoryItem = async (req: Request, res: Response) => {
     if (!deleted)
       throw new AppError(`Subcategory item with ID ${id} not found`, 404);
 
-    res.status(204).json({ message: "Subcategory item deleted successfully" });
+    res.status(204).send();
   } catch (error) {
     throw new AppError("Failed to delete subcategory item", 500);
   }

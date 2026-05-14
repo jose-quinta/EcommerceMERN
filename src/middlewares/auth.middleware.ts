@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import jwt  from "jsonwebtoken";
 import AppError from "../errors/app.error.js";
+import auth from "../config/auth.config.js";
 
 export interface AuthenticatedUser {
   id: number;
@@ -18,11 +19,7 @@ declare global {
 }
 
 const getSecret = (): string => {
-  const envSecret = process.env.ACCESS_TOKEN_SECRET;
-  if (envSecret !== undefined) {
-    return envSecret;
-  }
-  return "default-secret-change-me";
+  return auth.accessTokenSecret;
 };
 
 export const authenticate = (
@@ -45,15 +42,20 @@ export const authenticate = (
   const token = parts[1];
   const secret = getSecret();
 
-  const decoded = jwt.verify(token, secret);
-  const payload = decoded as unknown as AuthenticatedUser;
+  try {
+    const decoded = jwt.verify(token, secret);
+    const payload = decoded as unknown as AuthenticatedUser;
 
-  if (!payload.id || !payload.username || !payload.role) {
-    throw AppError.unauthorized("Invalid token payload");
+    if (!payload.id || !payload.username || !payload.role) {
+      throw AppError.unauthorized("Invalid token payload");
+    }
+
+    req.user = payload;
+    next();
+  } catch (err) {
+    if (err instanceof AppError) throw err;
+    throw AppError.unauthorized("Invalid or expired access token");
   }
-
-  req.user = payload;
-  next();
 };
 
 export const optionalAuth = (

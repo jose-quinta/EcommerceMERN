@@ -63,7 +63,7 @@ export const updatePayment = async (req: Request, res: Response) => {
     const updateData: { paymentDate?: Date; paymentMethod?: string; amount?: number; status?: string } = {};
     if (paymentDate) updateData.paymentDate = new Date(paymentDate);
     if (paymentMethod) updateData.paymentMethod = paymentMethod;
-    if (amount) updateData.amount = amount;
+    if (amount !== undefined) updateData.amount = amount;
     if (status) updateData.status = status;
 
     const updatedPayment = await paymentService.updatePayment(Number(id), updateData);

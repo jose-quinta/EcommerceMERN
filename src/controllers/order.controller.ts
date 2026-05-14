@@ -62,7 +62,7 @@ export const updateOrder = async (req: Request, res: Response) => {
     const updateData: { orderDate?: Date; status?: string; totalAmount?: number } = {};
     if (orderDate) updateData.orderDate = new Date(orderDate);
     if (status) updateData.status = status;
-    if (totalAmount) updateData.totalAmount = totalAmount;
+    if (totalAmount !== undefined) updateData.totalAmount = totalAmount;
 
     const updatedOrder = await orderService.updateOrder(Number(id), updateData);
 

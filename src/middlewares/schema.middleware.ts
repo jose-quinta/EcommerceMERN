@@ -34,23 +34,18 @@ export const validateSchema = (
       next();
     } catch (error) {
       if (error instanceof ZodError) {
-        const errors: { field: string; message: string }[] = error.issues.map((issue: ZodIssue) => ({
+        const errors = error.issues.map((issue: ZodIssue) => ({
           field: issue.path.join("."),
           message: issue.message,
         }));
 
-        res.status(400).json({
-          name: "ValidationError",
-          message: "Validation failed",
-          statusCode: 400,
-          errorCode: "VALIDATION_ERROR",
-          timestamp: new Date().toISOString(),
+        throw AppError.badRequest("Validation failed", {
           metadata: { errors },
+          errorCode: "VALIDATION_ERROR",
         });
-        return;
       }
 
-      next(new AppError("Validation error", 500));
+      throw new AppError("Validation error", 500);
     }
   };
 };

@@ -31,7 +31,13 @@ export const getCustomerById = async (req: Request, res: Response) => {
 export const createCustomer = async (req: Request, res: Response) => {
   try {
     const { userId, name, lastName, phone, dateBirth } = req.body;
-    const newCustomer = await customerService.createCustomer({ userId, name, lastName, phone, dateBirth });
+    const newCustomer = await customerService.createCustomer({
+      userId,
+      name,
+      lastName,
+      phone: phone ?? undefined,
+      dateBirth: dateBirth ? new Date(dateBirth) : undefined,
+    });
 
     res.status(201).json(newCustomer);
   } catch (error) {
@@ -44,7 +50,13 @@ export const updateCustomer = async (req: Request, res: Response) => {
     const { id } = req.params;
     const { name, lastName, phone, dateBirth } = req.body;
 
-    const updatedCustomer = await customerService.updateCustomer(Number(id), { name, lastName, phone, dateBirth });
+    const updateData: { name?: string; lastName?: string; phone?: string; dateBirth?: Date } = {};
+    if (name !== undefined) updateData.name = name;
+    if (lastName !== undefined) updateData.lastName = lastName;
+    if (phone !== undefined) updateData.phone = phone;
+    if (dateBirth !== undefined) updateData.dateBirth = new Date(dateBirth);
+
+    const updatedCustomer = await customerService.updateCustomer(Number(id), updateData);
 
     if (!updatedCustomer) {
       throw new AppError(`Customer with ID ${id} not found`, 404);

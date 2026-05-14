@@ -9,9 +9,6 @@ export const getSubCategories = async (req: Request, res: Response) => {
     try {
         const subCategories = await subCategoryService.getSubCategories();
 
-        if (!subCategories)
-            throw new AppError('No subcategories found', 404);
-
         res.json(subCategories);
     } catch (error) {
         throw new AppError('Error fetching subcategories', 500);
@@ -22,7 +19,7 @@ export const getSubCategoryById = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
 
-        validateId("Subcategory", Number(id), Number(req.body.id));
+        validateId("Subcategory", Number(id));
 
         const subCategory = await subCategoryService.getSubCategoryById(Number(id));
 
@@ -56,7 +53,7 @@ export const updateSubCategory = async (req: Request, res: Response) => {
         const { id } = req.params;
         const { name, description, categoryId } = req.body;
 
-        validateId("Subcategory", Number(id), Number(req.body.id));
+        validateId("Subcategory", Number(id));
 
         const subCategory = await subCategoryService.updateSubCategory(Number(id), { name, description, categoryId });
 
@@ -80,7 +77,7 @@ export const deleteSubCategory = async (req: Request, res: Response) => {
         if (!deleted)
             throw new AppError('Subcategory not found', 404);
 
-        res.status(204).json({ message: 'Subcategory deleted successfully' });
+        res.status(204).send();
     } catch (error) {
         throw new AppError('Error deleting subcategory', 500);
     }

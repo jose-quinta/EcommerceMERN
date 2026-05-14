@@ -12,9 +12,10 @@ export const sendRefreshToken = (res: Response, token: string): void => {
 };
 
 export const clearRefreshToken = (res: Response): void => {
+  const isProduction = process.env.NODE_ENV === "production";
   res.clearCookie("refreshToken", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    secure: isProduction,
+    sameSite: isProduction ? "strict" : "lax",
   });
 };

@@ -5,14 +5,14 @@ export const CustomerCreateSchema = z.object({
   name: z.string().min(1, "Name is required").max(100, "Name must be at most 100 characters"),
   lastName: z.string().min(1, "Last name is required").max(100, "Last name must be at most 100 characters"),
   phone: z.string().regex(/^\+?[\d\s-()]+$/, "Invalid phone number format").optional(),
-  dateBirth: z.string().datetime("Invalid date format").optional().or(z.literal("")),
+  dateBirth: z.string().datetime("Invalid date format").optional(),
 });
 
 export const CustomerUpdateSchema = z.object({
   name: z.string().min(1, "Name is required").max(100, "Name must be at most 100 characters").optional(),
   lastName: z.string().min(1, "Last name is required").max(100, "Last name must be at most 100 characters").optional(),
   phone: z.string().regex(/^\+?[\d\s-()]+$/, "Invalid phone number format").optional(),
-  dateBirth: z.string().datetime("Invalid date format").optional().or(z.literal("")),
+  dateBirth: z.string().datetime("Invalid date format").optional(),
 });
 
 export const CustomerIdSchema = z.object({

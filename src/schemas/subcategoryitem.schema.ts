@@ -11,10 +11,7 @@ export const SubCategoryItemSchema = z.object({
   subCategoryId: z.number().positive("SubCategory ID is required"),
 });
 
-export const SubCategoryItemUpdateSchema = SubCategoryItemSchema.partial().extend({
-  name: z.string().min(1, "Name is required").max(100, "Name must be at most 100 characters").optional(),
-  subCategoryId: z.number().positive("SubCategory ID is required").optional(),
-});
+export const SubCategoryItemUpdateSchema = SubCategoryItemSchema.partial();
 
 export const SubCategoryItemIdSchema = z.object({
   id: z.number().positive("ID must be a positive number"),
