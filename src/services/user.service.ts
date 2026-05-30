@@ -1,12 +1,13 @@
 import User from "../models/auth/user.model";
+import Role from "../models/auth/role.model";
 
 export default class UserService {
   async getUsers(): Promise<User[]> {
-    return await User.findAll();
+    return await User.findAll({ include: [Role] });
   }
 
   async getUserById(id: number): Promise<User | null> {
-    return await User.findByPk(id);
+    return await User.findByPk(id, { include: [Role] });
   }
 
   async getUserByUsername(username: string): Promise<User | null> {

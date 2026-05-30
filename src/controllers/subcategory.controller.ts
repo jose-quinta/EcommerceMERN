@@ -6,79 +6,69 @@ import AppError from '../errors/app.error';
 const subCategoryService = new SubCategoryService();
 
 export const getSubCategories = async (req: Request, res: Response) => {
-    try {
-        const subCategories = await subCategoryService.getSubCategories();
+    const subCategories = await subCategoryService.getSubCategories();
 
-        res.json(subCategories);
-    } catch (error) {
-        throw new AppError('Error fetching subcategories', 500);
-    }
+    res.json(subCategories);
+};
+
+export const getSubCategoriesByCategoryId = async (req: Request, res: Response) => {
+    const { categoryId } = req.params;
+
+    validateId("Category", Number(categoryId));
+
+    const subCategories = await subCategoryService.getSubCategoriesByCategoryId(Number(categoryId));
+
+    res.json(subCategories);
 };
 
 export const getSubCategoryById = async (req: Request, res: Response) => {
-    try {
-        const { id } = req.params;
+    const { id } = req.params;
 
-        validateId("Subcategory", Number(id));
+    validateId("Subcategory", Number(id));
 
-        const subCategory = await subCategoryService.getSubCategoryById(Number(id));
+    const subCategory = await subCategoryService.getSubCategoryById(Number(id));
 
-        if (!subCategory)
-            throw new AppError('Subcategory not found', 404);
+    if (!subCategory)
+        throw new AppError('Subcategory not found', 404);
 
-        res.json(subCategory);
-    } catch (error) {
-        throw new AppError('Error fetching subcategory', 500);
-    }
+    res.json(subCategory);
 };
 
 export const createSubCategory = async (req: Request, res: Response) => {
-    try {
-        const { name, description, categoryId } = req.body;
-        const existingSubCategory = await subCategoryService.getSubCategoryByName(name);
+    const { name, description, categoryId } = req.body;
+    const existingSubCategory = await subCategoryService.getSubCategoryByName(name);
 
-        if (existingSubCategory)
-            throw new AppError('Subcategory with the same name already exists', 400);
+    if (existingSubCategory)
+        throw new AppError('Subcategory with the same name already exists', 400);
 
-        const newSubCategory = await subCategoryService.createSubCategory({ name, description, categoryId });
+    const newSubCategory = await subCategoryService.createSubCategory({ name, description, categoryId });
 
-        res.status(201).json(newSubCategory);
-    } catch (error) {
-        throw new AppError('Error creating subcategory', 500);
-    }
+    res.status(201).json(newSubCategory);
 };
 
 export const updateSubCategory = async (req: Request, res: Response) => {
-    try {
-        const { id } = req.params;
-        const { name, description, categoryId } = req.body;
+    const { id } = req.params;
+    const { name, description, categoryId } = req.body;
 
-        validateId("Subcategory", Number(id));
+    validateId("Subcategory", Number(id));
 
-        const subCategory = await subCategoryService.updateSubCategory(Number(id), { name, description, categoryId });
+    const subCategory = await subCategoryService.updateSubCategory(Number(id), { name, description, categoryId });
 
-        if (!subCategory)
-            throw new AppError('Subcategory not found', 404);
+    if (!subCategory)
+        throw new AppError('Subcategory not found', 404);
 
-        res.status(200).json(subCategory);
-    } catch (error) {
-        throw new AppError('Error updating subcategory', 500);
-    }
+    res.status(200).json(subCategory);
 };
 
 export const deleteSubCategory = async (req: Request, res: Response) => {
-    try {
-        const { id } = req.params;
+    const { id } = req.params;
 
-        validateId("Subcategory", Number(id));
+    validateId("Subcategory", Number(id));
 
-        const deleted = await subCategoryService.deleteSubCategory(Number(id));
+    const deleted = await subCategoryService.deleteSubCategory(Number(id));
 
-        if (!deleted)
-            throw new AppError('Subcategory not found', 404);
+    if (!deleted)
+        throw new AppError('Subcategory not found', 404);
 
-        res.status(204).send();
-    } catch (error) {
-        throw new AppError('Error deleting subcategory', 500);
-    }
+    res.status(204).send();
 };

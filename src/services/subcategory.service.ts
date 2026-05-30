@@ -9,6 +9,10 @@ export default class SubCategoryService {
     return await SubCategory.findByPk(id);
   }
 
+  async getSubCategoriesByCategoryId(categoryId: number): Promise<SubCategory[]> {
+    return await SubCategory.findAll({ where: { categoryId } });
+  }
+
   async getSubCategoryByName(name: string) : Promise<SubCategory | null> {
     return await SubCategory.findOne({ where: { name } });
   }

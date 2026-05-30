@@ -8,12 +8,12 @@ import { apiRateLimit } from "../middlewares/rate.limit.middleware.js";
 
 const router = Router();
 
-router.get("/", apiRateLimit, authenticate, requireRole("admin"), getOrders);
+router.get("/", apiRateLimit, authenticate, requireRole("admin", "vendor"), getOrders);
 router.get("/:id", apiRateLimit, authenticate, getOrderById);
 router.get("/customer/:customerId", apiRateLimit, authenticate, getOrdersByCustomerId);
 router.post("/", authenticate, validateBody(OrderCreateSchema), createOrder);
 router.put("/:id", authenticate, validateBody(OrderUpdateSchema), updateOrder);
-router.patch("/:id/status", authenticate, requireRole("admin"), validateBody(OrderUpdateSchema), updateOrderStatus);
-router.delete("/:id", authenticate, requireRole("admin"), deleteOrder);
+router.patch("/:id/status", authenticate, requireRole("admin", "vendor"), validateBody(OrderUpdateSchema), updateOrderStatus);
+router.delete("/:id", authenticate, requireRole("admin", "vendor"), deleteOrder);
 
 export default router;

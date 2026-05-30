@@ -22,3 +22,7 @@ export const REFRESH_TOKEN_EXPIRATION = String(process.env.REFRESH_TOKEN_EXPIRAT
 
 // logging
 export const LOG_LEVEL = (process.env.LOG_LEVEL || "info") as "trace" | "debug" | "info" | "warn" | "error" | "fatal";
+
+// Stripe
+export const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY || "";
+export const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET || "";

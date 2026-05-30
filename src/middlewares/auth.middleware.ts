@@ -95,7 +95,9 @@ export const requireRole = (...roles: string[]) => {
       throw AppError.unauthorized("Authentication required");
     }
 
-    if (!roles.includes(req.user.role)) {
+    const allowed = roles.includes(req.user.role) || (roles.includes("admin") && req.user.role === "superadmin");
+
+    if (!allowed) {
       throw AppError.forbidden("You don't have permission to access this resource");
     }
 

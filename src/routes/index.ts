@@ -15,6 +15,7 @@ import permissionRoute from "./permission.route.js";
 import categoryRoutes from "./category.route.js";
 import subCategoryRoutes from "./subcategory.route.js";
 import subCategoryItemRoutes from "./subcategoryitem.route.js";
+import stripeRoute from "./stripe.route.js";
 import { apiRateLimit } from "../middlewares/rate.limit.middleware.js";
 
 const router = Router();
@@ -35,5 +36,6 @@ router.use("/api/permissions", permissionRoute);
 router.use("/api/categories", apiRateLimit, categoryRoutes);
 router.use("/api/subcategories", apiRateLimit, subCategoryRoutes);
 router.use("/api/products", apiRateLimit, subCategoryItemRoutes);
+router.use("/api/stripe", stripeRoute);
 
 export default router;

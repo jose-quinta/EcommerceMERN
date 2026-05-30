@@ -30,6 +30,19 @@ app.use(
   })
 );
 
+app.use((req: Request, _res: Response, next: NextFunction) => {
+  if (req.path === "/api/stripe/webhook") {
+    let data = "";
+    req.on("data", chunk => data += chunk);
+    req.on("end", () => {
+      (req as any).rawBody = data;
+      next();
+    });
+  } else {
+    next();
+  }
+});
+
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(cookieParser());
@@ -56,9 +69,13 @@ app.use((err: ErrorRequestHandler, req: Request, res: Response, next: NextFuncti
     method: req.method,
   }, "Unhandled error");
 
+  const message = process.env.NODE_ENV === "production"
+    ? "Internal server error"
+    : err instanceof Error ? err.message : String(err);
+
   res.status(500).json({
     name: "InternalServerError",
-    message: "Internal server error",
+    message,
     statusCode: 500,
     errorCode: "INTERNAL_SERVER_ERROR",
     timestamp: new Date().toISOString(),
